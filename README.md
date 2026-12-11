@@ -33,17 +33,13 @@ A full-stack TypeScript web platform for managing internship completion question
    npm run build
    ```
 
-## Pre-Seeded Demo Accounts
+## Access Credentials
 
-| Role | Username / Application ID | Password | Notes |
+| Role | Username / Application ID | Initial Password | Notes |
 |---|---|---|---|
-| **New Intern** | `NXT-2026-01140` | `NXT-2026-01140` | Forces password change on first login |
-| **Submitted Intern** | `NXT-2026-01141` | `Intern@2026!` | Submitted project & payment awaiting review |
-| **Issued Intern** | `NXT-2026-01142` | `Intern@2026!` | Certificate `NXT-CERT-2026-0001` issued |
-| **HR Admin** | `hradmin` | `HrAdmin@2026!` | Intern management, corrections, certificates |
-| **Project Reviewer** | `reviewer` | `Reviewer@2026!` | Technical project evaluation |
-| **Finance Admin** | `finance` | `Finance@2026!` | Independent payment receipt verification |
-| **System Admin** | `sysadmin` | `Admin@2026!` | Full system config, users, audit logs |
+| **Test Intern** | `NXT-2026-00001` | `TestIntern@2026!` | Ready-to-test intern account |
+| **Interns (72 Roster)** | Assigned Application ID (e.g. `NXT-2026-01140`) | Same as Application ID | Forces strong password change on first login |
+| **Administrator** | `sysadmin` | `Admin@2026!` | Single administrator login with full system access |
 
 ## Public Certificate Verification
 
