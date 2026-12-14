@@ -98,7 +98,12 @@ function initModels(sequelize = database_1.sequelize) {
         fullName: { type: sequelize_1.DataTypes.STRING(150), allowNull: false },
         email: { type: sequelize_1.DataTypes.STRING(150), allowNull: false },
         contactNumber: { type: sequelize_1.DataTypes.STRING(50), allowNull: true },
+        country: { type: sequelize_1.DataTypes.STRING(100), allowNull: true },
+        city: { type: sequelize_1.DataTypes.STRING(100), allowNull: true },
+        university: { type: sequelize_1.DataTypes.STRING(150), allowNull: true },
+        fieldOfStudy: { type: sequelize_1.DataTypes.STRING(150), allowNull: true },
         linkedinProfile: { type: sequelize_1.DataTypes.STRING(255), allowNull: true },
+        githubProfile: { type: sequelize_1.DataTypes.STRING(255), allowNull: true },
         departmentId: { type: sequelize_1.DataTypes.INTEGER, allowNull: false },
         position: { type: sequelize_1.DataTypes.STRING(120), allowNull: false },
         startDate: { type: sequelize_1.DataTypes.STRING(30), allowNull: false },
@@ -151,6 +156,7 @@ function initModels(sequelize = database_1.sequelize) {
         submittedAt: { type: sequelize_1.DataTypes.DATE, allowNull: true },
         reopenedAt: { type: sequelize_1.DataTypes.DATE, allowNull: true },
         correctionReason: { type: sequelize_1.DataTypes.TEXT, allowNull: true },
+        responsesJson: { type: sequelize_1.DataTypes.TEXT, allowNull: true },
     }, { sequelize, tableName: 'questionnaires', timestamps: true });
     ProjectSubmission.init({
         id: { type: sequelize_1.DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
@@ -177,7 +183,7 @@ function initModels(sequelize = database_1.sequelize) {
         supportingDocPath: { type: sequelize_1.DataTypes.STRING(500), allowNull: true },
         supportingDocName: { type: sequelize_1.DataTypes.STRING(255), allowNull: true },
         evaluationStatus: {
-            type: sequelize_1.DataTypes.ENUM('NOT_SUBMITTED', 'SUBMITTED', 'UNDER_EVALUATION', 'CORRECTION_REQUIRED', 'APPROVED', 'REJECTED'),
+            type: sequelize_1.DataTypes.ENUM('NOT_SUBMITTED', 'SUBMITTED', 'UNDER_EVALUATION', 'CORRECTION_REQUIRED', 'RESUBMITTED', 'APPROVED', 'REJECTED'),
             defaultValue: 'SUBMITTED',
         },
         submittedAt: { type: sequelize_1.DataTypes.DATE, defaultValue: sequelize_1.DataTypes.NOW },
@@ -187,9 +193,16 @@ function initModels(sequelize = database_1.sequelize) {
         projectSubmissionId: { type: sequelize_1.DataTypes.INTEGER, allowNull: false },
         reviewerId: { type: sequelize_1.DataTypes.INTEGER, allowNull: false },
         decision: {
-            type: sequelize_1.DataTypes.ENUM('NOT_SUBMITTED', 'SUBMITTED', 'UNDER_EVALUATION', 'CORRECTION_REQUIRED', 'APPROVED', 'REJECTED'),
+            type: sequelize_1.DataTypes.ENUM('NOT_SUBMITTED', 'SUBMITTED', 'UNDER_EVALUATION', 'CORRECTION_REQUIRED', 'RESUBMITTED', 'APPROVED', 'REJECTED'),
             allowNull: false,
         },
+        technicalScore: { type: sequelize_1.DataTypes.INTEGER, allowNull: true },
+        functionalityScore: { type: sequelize_1.DataTypes.INTEGER, allowNull: true },
+        codeQualityScore: { type: sequelize_1.DataTypes.INTEGER, allowNull: true },
+        problemSolvingScore: { type: sequelize_1.DataTypes.INTEGER, allowNull: true },
+        documentationScore: { type: sequelize_1.DataTypes.INTEGER, allowNull: true },
+        presentationScore: { type: sequelize_1.DataTypes.INTEGER, allowNull: true },
+        totalScore: { type: sequelize_1.DataTypes.INTEGER, allowNull: true },
         comments: { type: sequelize_1.DataTypes.TEXT, allowNull: false },
         reviewedAt: { type: sequelize_1.DataTypes.DATE, defaultValue: sequelize_1.DataTypes.NOW },
     }, { sequelize, tableName: 'project_reviews', timestamps: true });
